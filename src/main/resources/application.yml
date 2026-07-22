@@ -3,9 +3,9 @@ spring:
     name: OAuth
 
   datasource:
-    url: jdbc:postgresql://localhost:6000/oauthDB
-    username: user
-    password: password
+    url: jdbc:postgresql://localhost:6000/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -23,13 +23,13 @@ spring:
       client:
         registration:
           github:
-            client-id: Ov23liiZizEhrqJzW4Zo
-            client-secret: 8aeb0b93243028cbbff01086f4eaae765c8cf3c1
+            client-id: ${CLIENT_ID}
+            client-secret: ${CLIENT_SECRET}
             scope:
               - read:user
               - user:email
 
 jwt:
-  secret: dbe3uykfbhjy37iruihqbwdskjefnbcqo73tfiy3gwuehifdibgyf7913q8oyubshje
+  secret: ${JWT_SECRET}
   expiration: 86400000
 
