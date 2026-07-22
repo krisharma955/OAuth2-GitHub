@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: OAuth
+
+  datasource:
+    url: jdbc:postgresql://localhost:6000/oauthDB
+    username: user
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    defer-datasource-initialization: true
+    open-in-view: false
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          github:
+            client-id: Ov23liiZizEhrqJzW4Zo
+            client-secret: 8aeb0b93243028cbbff01086f4eaae765c8cf3c1
+            scope:
+              - read:user
+              - user:email
+
+jwt:
+  secret: dbe3uykfbhjy37iruihqbwdskjefnbcqo73tfiy3gwuehifdibgyf7913q8oyubshje
+  expiration: 86400000
+
